@@ -1,118 +1,85 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { invoke } from "@tauri-apps/api/core";
+import { DocumentUpload } from "@/components/DocumentUpload";
+import { EmbeddingSearch } from "@/components/EmbeddingSearch";
+import { DocumentList } from "@/components/DocumentList";
+import type { SearchResult } from "@/types";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
 
-  async function greet() {
-    if (!name.trim()) return;
-    
-    setIsLoading(true);
-    try {
-      const message = await invoke<string>("greet", { name });
-      setGreetMsg(message);
-    } catch (error) {
-      console.error("Failed to greet:", error);
-      setGreetMsg("Failed to connect to Tauri backend");
-    } finally {
-      setIsLoading(false);
-    }
-  }
+  const handleUploadComplete = (documentId: string, embeddingCount: number) => {
+    console.log(`Document ${documentId} processed with ${embeddingCount} embeddings`);
+    // Trigger document list refresh
+    setRefreshTrigger((prev) => prev + 1);
+  };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
-      <div className="max-w-2xl w-full space-y-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col items-center justify-center p-8">
+      <div className="max-w-4xl w-full space-y-8">
         {/* Header */}
         <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Tauri + shadcn/ui + Tailwind
+          <h1 className="text-5xl font-bold tracking-tight text-white">
+            Local Vector Database
           </h1>
-          <p className="text-xl text-muted-foreground">
-            Modern desktop app boilerplate
+          <p className="text-xl text-slate-400">
+            Demo: Text to Embeddings to Search using Tauri + SQLite + Ollama
           </p>
-          <div className="flex justify-center gap-2">
+          <div className="flex justify-center gap-2 flex-wrap">
             <Badge variant="secondary">Tauri v2</Badge>
+            <Badge variant="secondary">SQLite + sqlite-vec</Badge>
+            <Badge variant="secondary">Ollama</Badge>
             <Badge variant="secondary">React 18</Badge>
-            <Badge variant="secondary">TypeScript</Badge>
           </div>
         </div>
 
-        {/* Demo Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Demo</CardTitle>
-            <CardDescription>
-              Test the Tauri backend integration
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex gap-2">
-              <Input
-                placeholder="Enter your name..."
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && greet()}
-              />
-              <Button 
-                onClick={greet} 
-                disabled={isLoading || !name.trim()}
-              >
-                {isLoading ? "..." : "Greet"}
-              </Button>
-            </div>
-            {greetMsg && (
-              <div className="p-3 bg-muted rounded-md">
-                <p className="text-sm">{greetMsg}</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        {/* Main Content */}
+        <div className="space-y-6">
+          {/* Upload Section */}
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6">
+            <DocumentUpload onUploadComplete={handleUploadComplete} />
+          </div>
 
-        {/* Features */}
-        <div className="grid md:grid-cols-3 gap-4">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg">⚡ Fast</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Rust-powered backend with native performance
-              </CardDescription>
-            </CardContent>
-          </Card>
+          {/* Search Section */}
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6">
+            <EmbeddingSearch onResults={setSearchResults} />
+          </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg">🎨 Modern</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Beautiful UI with shadcn/ui and Tailwind CSS
-              </CardDescription>
-            </CardContent>
-          </Card>
+          {/* Documents List */}
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6">
+            <DocumentList refreshTrigger={refreshTrigger} />
+          </div>
+        </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg">🔐 Secure</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Memory safety with Rust and Tauri's security model
-              </CardDescription>
-            </CardContent>
-          </Card>
+        {/* Info Section */}
+        <div className="grid md:grid-cols-2 gap-4 mt-8">
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6">
+            <h3 className="font-semibold text-white mb-3">How it works</h3>
+            <ul className="text-sm text-slate-300 space-y-2">
+              <li>📄 Paste text content</li>
+              <li>✂️ Text is chunked automatically</li>
+              <li>🧠 Embeddings generated via Ollama</li>
+              <li>💾 Stored in SQLite with sqlite-vec</li>
+              <li>🔍 Search using semantic similarity</li>
+            </ul>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6">
+            <h3 className="font-semibold text-white mb-3">Requirements</h3>
+            <ul className="text-sm text-slate-300 space-y-2">
+              <li>✅ Ollama running locally</li>
+              <li>✅ nomic-embed-text model</li>
+              <li>✅ SQLite database</li>
+              <li>✅ ~1GB disk space</li>
+            </ul>
+          </div>
         </div>
 
         {/* Footer */}
-        <div className="text-center text-sm text-muted-foreground">
-          <p>Built with Tauri, React, TypeScript, shadcn/ui, and Tailwind CSS</p>
+        <div className="text-center text-sm text-slate-500 py-8">
+          <p>Database stored in: ~/.local/share/com.sukunai.app/db/</p>
+          <p>For more info, see the Tauri documentation</p>
         </div>
       </div>
     </div>
@@ -120,3 +87,4 @@ function App() {
 }
 
 export default App;
+

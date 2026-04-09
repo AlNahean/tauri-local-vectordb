@@ -1,0 +1,2 @@
+# Database migrations will be generated here by Drizzle ORM
+# Run: npm run db:migration:generate

@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "identifier": "com.sukunai.app",
   "build": {
-    "beforeDevCommand": "bun run dev",
+    "beforeDevCommand": "bunx --bun vite",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build",
+    "beforeBuildCommand": "bunx --bun vite build",
     "frontendDist": "../dist"
   },
   "app": {
@@ -30,6 +30,9 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "resources": {
+      "../backend/db/migrations/*.sql": "migrations/"
+    }
   }
 }
