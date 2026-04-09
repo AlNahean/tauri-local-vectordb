@@ -1,8 +1,8 @@
 {
-  "name": "tauri-shadcn-tailwind-boilerplate",
+  "name": "tauri-local-vectordb",
   "private": false,
   "version": "1.0.0",
-  "description": "🚀 A modern desktop app boilerplate built with Tauri v2, Tailwind CSS v4, shadcn/ui, React 18, and TypeScript. Features glassmorphism design, blazing-fast performance, and developer experience.",
+  "description": "🚀 A modern desktop app built with Tauri v2, SQLite, sqlite-vec, React 18, and TypeScript. Features local embeddings, semantic search, and an offline vector database.",
   "type": "module",
   "keywords": [
     "tauri",
@@ -21,18 +21,18 @@
     "bun"
   ],
   "author": {
-    "name": "WABISABI",
-    "url": "https://github.com/wabisabi"
+    "name": "Al Nahean",
+    "url": "https://github.com/AlNahean"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wabisabi/tauri-shadcn-tailwind-boilerplate.git"
+    "url": "https://github.com/AlNahean/tauri-local-vectordb.git"
   },
   "bugs": {
-    "url": "https://github.com/wabisabi/tauri-shadcn-tailwind-boilerplate/issues"
+    "url": "https://github.com/AlNahean/tauri-local-vectordb/issues"
   },
-  "homepage": "https://github.com/wabisabi/tauri-shadcn-tailwind-boilerplate#readme",
+  "homepage": "https://github.com/AlNahean/tauri-local-vectordb#readme",
   "scripts": {
     "dev": "bun run ./server.ts",
     "build": "tsc -b && bun build ./index.html --outdir ./dist",
